@@ -1,0 +1,16 @@
+fpga型号: xcku060-ffva1156-2-e 
+vivado版本：vivado2021.2  “source /home/Xilinx/Vivado/2021.2/.settings64-Vivado.sh”
+需求1（同需求.txt）：建立xdma工程，接口axi-mm ,axi-lite(大小4MB)，axi-mm和axi-lite 分别连接bram 大小分别128KB 和16KB；
+引脚分配：pcie差分时钟引脚AB6 AB5，频率100MHz，复位引脚K22，电压1.8V
+需求2：要求实现部分可重构功能，部分可重构的功能为实现不同状态的LED的灯，同时可以通过xdma读取版本号来区分不同的功能
+
+# LED 引脚分配 (根据新原理图 Bank 64)
+set_property PACKAGE_PIN AE11 [get_ports {led[0]}]
+set_property PACKAGE_PIN AE12 [get_ports {led[1]}]
+set_property PACKAGE_PIN AD11 [get_ports {led[2]}]
+set_property PACKAGE_PIN AE13 [get_ports {led[3]}]
+
+# LED 电平标准 (Bank 64 供电 3.3V)
+set_property IOSTANDARD LVCMOS33 [get_ports {led[*]}]
+
+备注：建立BD工程，使用vivado batch mode进行编译综合实现工程 并生成bit流

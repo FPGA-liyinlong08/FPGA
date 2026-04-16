@@ -1,0 +1,36 @@
+# Vivado Generated Directories
+work/
+.Xil/
+hd_visual/
+
+# Logs
+*.log
+*.jou
+*.str
+vivado_*.backup.*
+*.pb
+logs/
+
+# Bitstreams and Checkpoints (Usually too large for Git)
+bitstreams/
+checkpoints/
+
+# Generic hardware artifacts
+*.mmi
+*.ltx
+*.pcap
+
+# XVSEC Driver & Tools Build Artifacts
+XVSEC/linux-kernel/build/
+XVSEC/linux-kernel/drv/*.o.d
+XVSEC/linux-kernel/drv/**/*.o.cmd
+XVSEC/linux-kernel/drv/**/*.o
+XVSEC/linux-kernel/libxvsec/*.o
+XVSEC/linux-kernel/tools/*.o
+XVSEC/linux-kernel/build/xvsecctl
+XVSEC/linux-kernel/build/modules/xvsec.ko
+
+# Temporary and Editor Files
+*.swp
+*~
+.vscode/
